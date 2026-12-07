@@ -1,0 +1,51 @@
+package com.mycompany.ops;
+
+abstract class Payment {
+double amount;
+Payment(double amount) {
+this.amount = amount;
+}
+abstract void makePayment();
+}
+
+class CreditCardPayment extends Payment {
+String cardNumber;
+CreditCardPayment(String cardNumber, double amount) {
+super(amount);
+this.cardNumber = cardNumber;
+}
+@Override
+void makePayment() {
+System.out.println("Payment Method: Credit Card");
+System.out.println("Card Number: " + cardNumber);
+System.out.println("Amount Paid: " + amount);
+System.out.println("Payment Successful!");
+}
+}
+
+class MobileBankingPayment extends Payment {
+String mobileNumber;
+MobileBankingPayment(String mobileNumber, double amount) {
+super(amount);
+this.mobileNumber = mobileNumber;
+}
+@Override
+void makePayment() {
+System.out.println("Payment Method: Mobile Banking");
+System.out.println("Mobile Number: " + mobileNumber);
+System.out.println("Amount Paid: " + amount);
+System.out.println("Payment Successful!");
+}
+}
+
+public class Main {
+public static void main(String[] args) {
+Payment p1 =
+new CreditCardPayment("1234567890", 5000);
+Payment p2 =
+new MobileBankingPayment("01712345678", 2500);
+p1.makePayment();
+System.out.println();
+p2.makePayment();
+}
+}

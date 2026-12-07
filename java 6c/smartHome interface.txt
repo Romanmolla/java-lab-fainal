@@ -1,0 +1,38 @@
+interface SmartDevice {
+void turnOn();
+void turnOff();
+}
+class SmartLight implements SmartDevice {
+@Override
+public void turnOn() {
+System.out.println("Smart Light is ON.");
+}
+@Override
+public void turnOff() {
+System.out.println("Smart Light is OFF.");
+}
+}
+class SmartFan implements SmartDevice {
+@Override
+public void turnOn() {
+System.out.println("Smart Fan is RUNNING.");
+}
+@Override
+public void turnOff() {
+System.out.println("Smart Fan is STOPPED.");
+}
+}
+
+
+public class SmartHome {
+
+    public static void main(String[] args) {
+      SmartDevice light = new SmartLight();
+SmartDevice fan = new SmartFan();
+light.turnOn();
+light.turnOff();
+System.out.println();
+fan.turnOn();
+fan.turnOff();
+}
+  }
